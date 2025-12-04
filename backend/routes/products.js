@@ -36,6 +36,7 @@ router.get('/', async (req, res) => {
     }
     
     const products = await productsQuery.sort({ createdAt: -1 });
+    console.log('products', products);
     res.json({ success: true, data: products });
   } catch (error) {
     console.error('Error fetching products:', error);

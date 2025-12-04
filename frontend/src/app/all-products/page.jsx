@@ -380,7 +380,7 @@ export default function AllProductsPage() {
                   <div className="grid grid-cols-3 gap-6 mb-8">
                     {sortedProducts.map((product, index) => (
                       <Card key={product._id || product.id || index} className="group hover:shadow-lg transition-shadow relative">
-                        <Link href={`/product/${product._id || product.slug || product.id}`}>
+                        <Link href={`/product/${product.slug}`}>
                         {product.featured && <Badge className="absolute top-2 right-2 bg-blue-600 text-white z-10">FEATURED</Badge>}
                         <div className="aspect-square bg-gray-100 overflow-hidden">
                           <img
@@ -405,7 +405,7 @@ export default function AllProductsPage() {
                   <div className="space-y-4 mb-8">
                     {sortedProducts.map((product, index) => (
                       <Card key={product._id || product.id || index} className="group hover:shadow-lg transition-shadow relative">
-                        <Link href={`/product/${product._id || product.slug || product.id}`}>
+                        <Link href={`/product/${product.slug}`}>
                         <div className="flex items-center p-4">
                           {product.featured && <Badge className="absolute top-2 right-2 bg-blue-600 text-white z-10">FEATURED</Badge>}
                           <div className="w-24 h-24 bg-gray-100 overflow-hidden rounded-lg flex-shrink-0">

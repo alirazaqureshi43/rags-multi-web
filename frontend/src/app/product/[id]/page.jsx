@@ -68,13 +68,13 @@ export default function ProductPage() {
         const domain = typeof window !== 'undefined' ? normalizeDomain(window.location.hostname) : 'localhost'
         
         // Try to get product by ID first, then by slug
-        let response
-        try {
-          response = await productApi.getById(domain, params.id)
-        } catch (err) {
-          // If ID fails, try slug
-          response = await productApi.getBySlug(domain, params.id)
-        }
+        let response = await productApi.getBySlug(domain, params.id)
+        // try {
+        //   response = await productApi.getById(domain, params.id)
+        // } catch (err) {
+        //   // If ID fails, try slug
+        //   response = await productApi.getBySlug(domain, params.id)
+        // }
         
         if (response.success) {
           setProduct(response.data)
